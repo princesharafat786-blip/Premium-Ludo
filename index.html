@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#150b35">
+
+    <title>Premium Ludo</title>
+
+    <link rel="preload" href="menu.png" as="image">
+    <link rel="preload" href="menu.js" as="script">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* PREMIUM SPLASH SCREEN */
+
+        html {
+            background: #150b35;
+        }
+
+        .header {
+            display: none !important;
+        }
+
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+
+            background:
+                radial-gradient(
+                    circle at 50% 40%,
+                    #57209b 0%,
+                    #301466 35%,
+                    #190d3e 70%,
+                    #0d0822 100%
+                );
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            z-index: 99999999;
+
+            overflow: hidden;
+
+            transition:
+                opacity 0.5s ease;
+        }
+
+        /* BACKGROUND LIGHT EFFECT */
+
+        #splashScreen::before {
+            content: "";
+
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            border-radius: 50%;
+
+            background: #8b35ff25;
+
+            filter: blur(70px);
+
+            animation:
+                splashGlow 2s ease-in-out infinite alternate;
+
+            pointer-events: none;
+        }
+
+        @keyframes splashGlow {
+
+            from {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+
+            to {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        /* SPLASH CONTENT */
+
+        .splash-content {
+            position: relative;
+
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            z-index: 2;
+
+            animation:
+                splashEntry 0.8s ease-out;
+        }
+
+        @keyframes splashEntry {
+
+            0% {
+                opacity: 0;
+                transform: scale(0.65);
+            }
+
+            70% {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* ANIMATED DICE */
+
+        .splash-dice {
+            font-size: clamp(65px, 18vmin, 110px);
+
+            margin-bottom: 18px;
+
+            line-height: 1.15;
+
+            filter:
+                drop-shadow(0 8px 15px #0008)
+                drop-shadow(0 0 18px #ffffff22);
+
+            animation:
+                splashDiceFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes splashDiceFloat {
+
+            0%, 100% {
+                transform:
+                    translateY(0)
+                    rotate(-12deg);
+            }
+
+            50% {
+                transform:
+                    translateY(-12px)
+                    rotate(12deg);
+            }
+        }
+
+        /* PREMIUM GOLDEN TEXT */
+
+        .splash-premium {
+            font-size: clamp(20px, 6vmin, 38px);
+
+            font-weight: 900;
+
+            letter-spacing: 7px;
+
+            background: linear-gradient(
+                180deg,
+                #fff8bd,
+                #ffdb51,
+                #ffad15
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            filter:
+                drop-shadow(0 3px 2px #0006);
+        }
+
+        /* MULTICOLOUR LUDO TITLE */
+
+        .splash-title {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 4px;
+
+            font-family:
+                "Arial Black",
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            font-size: clamp(60px, 18vmin, 120px);
+
+            font-weight: 1000;
+
+            line-height: 1.2;
+
+            margin-top: 4px;
+
+            letter-spacing: 1px;
+        }
+
+        .splash-title span {
+            display: inline-block;
+
+            -webkit-text-stroke:
+                1.5px #fff1ba;
+
+            filter:
+                drop-shadow(0 5px 0 #23094d)
+                drop-shadow(0 8px 8px #0006);
+        }
+
+        .letter-red {
+            color: #ff3039;
+        }
+
+        .letter-blue {
+            color: #2595ff;
+        }
+
+        .letter-yellow {
+            color: #ffcf19;
+        }
+
+        .letter-green {
+            color: #37df4a;
+        }
+
+        /* TAGLINE */
+
+        .splash-tagline {
+            font-size: clamp(9px, 2.5vmin, 14px);
+
+            color: #e5dafd;
+
+            font-weight: 600;
+
+            letter-spacing: 3px;
+
+            margin-top: 14px;
+        }
+
+        /* GOLDEN LOADING BAR */
+
+        .loading-track {
+            width: min(60%, 240px);
+
+            height: 7px;
+
+            background: #ffffff20;
+
+            border-radius: 30px;
+
+            margin-top: 45px;
+
+            overflow: hidden;
+
+            box-shadow:
+                inset 0 2px 4px #0005,
+                0 0 10px #ffcc3315;
+        }
+
+        .loading-fill {
+            width: 0%;
+            height: 100%;
+
+            background: linear-gradient(
+                90deg,
+                #ff9800,
+                #ffcf32,
+                #fff3a1
+            );
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 0 12px #ffcc33;
+
+            animation:
+                splashLoading 3s ease-in-out forwards;
+        }
+
+        @keyframes splashLoading {
+
+            0% {
+                width: 0%;
+            }
+
+            30% {
+                width: 35%;
+            }
+
+            65% {
+                width: 75%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        /* DEVELOPER NAME */
+
+        .splash-credit {
+            position: absolute;
+
+            bottom: max(
+                7%,
+                env(safe-area-inset-bottom)
+            );
+
+            width: 100%;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            color: #c9bce7;
+
+            letter-spacing: 0.5px;
+
+            z-index: 3;
+
+            animation:
+                creditEntry 1.2s ease;
+        }
+
+        .splash-credit strong {
+            color: #ffffff;
+
+            font-size: 15px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+        @keyframes creditEntry {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SMOOTH SPLASH EXIT */
+
+        #splashScreen.splash-exit {
+            opacity: 0;
+        }
+
+        /* LANDSCAPE MOBILE */
+
+        @media (max-height: 450px) {
+
+            .splash-dice {
+                font-size: 45px;
+                margin-bottom: 5px;
+            }
+
+            .splash-premium {
+                font-size: 18px;
+            }
+
+            .splash-title {
+                font-size: 55px;
+            }
+
+            .splash-tagline {
+                margin-top: 6px;
+                font-size: 9px;
+            }
+
+            .loading-track {
+                margin-top: 18px;
+            }
+
+            .splash-credit {
+                bottom: 5%;
+                font-size: 11px;
+            }
+
+            .splash-credit strong {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- PREMIUM SPLASH SCREEN -->
+<!-- ===================================== -->
+
+<div id="splashScreen">
+
+    <div class="splash-content">
+
+        <div class="splash-dice">
+            🎲
+        </div>
+
+        <div class="splash-premium">
+            PREMIUM
+        </div>
+
+        <div class="splash-title">
+
+            <span class="letter-red">L</span>
+            <span class="letter-blue">U</span>
+            <span class="letter-yellow">D</span>
+            <span class="letter-green">O</span>
+
+        </div>
+
+        <div class="splash-tagline">
+            THE ULTIMATE BOARD GAME
+        </div>
+
+        <div class="loading-track">
+
+            <div class="loading-fill"></div>
+
+        </div>
+
+    </div>
+
+    <div class="splash-credit">
+
+        made by
+        <strong>PRINCE SHARAFAT</strong>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- MAIN APPLICATION -->
+<!-- ===================================== -->
+
+<div class="app" inert>
+
+    <header class="header">
+
+        <h1>🎲 LUDO</h1>
+
+        <p>THE ULTIMATE BOARD GAME</p>
+
+    </header>
+
+    <!-- MAIN MENU -->
+
+    <main class="menu-screen" id="menuScreen">
+
+        <h2>Choose Your Game</h2>
+
+        <p class="subtitle">
+            Select your favourite game mode
+        </p>
+
+        <div class="mode-card">
+
+            <div class="mode-icon">🤖</div>
+
+            <h3>Play with Computer</h3>
+
+            <p>Challenge the computer!</p>
+
+            <button onclick="selectMode('computer')">
+                PLAY NOW
+            </button>
+
+        </div>
+
+        <div class="mode-card">
+
+            <div class="mode-icon">👥</div>
+
+            <h3>Local Multiplayer</h3>
+
+            <p>
+                Play with friends on the same device.
+            </p>
+
+            <button onclick="selectMode('local')">
+                PLAY WITH FRIENDS
+            </button>
+
+        </div>
+
+    </main>
+
+    <!-- GAME SETUP -->
+
+    <section class="setup-screen hidden"
+             id="setupScreen">
+
+        <button class="back-btn"
+                onclick="goHome()">
+            ← Back
+        </button>
+
+        <h2 id="setupTitle">
+            Game Setup
+        </h2>
+
+        <p class="subtitle">
+            Choose number of players
+        </p>
+
+        <label for="playerCount">
+            Select Players
+        </label>
+
+        <select id="playerCount">
+
+            <option value="2">2 Players</option>
+
+            <option value="3">3 Players</option>
+
+            <option value="4">4 Players</option>
+
+        </select>
+
+        <button class="start-btn"
+                onclick="startGame()">
+
+            START GAME 🎲
+
+        </button>
+
+    </section>
+
+    <!-- GAME SCREEN -->
+
+    <section class="game-screen hidden"
+             id="gameScreen">
+
+        <div class="ludo-board-container">
+
+            <div class="ludo-board"
+                 id="ludoBoard">
+            </div>
+
+        </div>
+
+        <!-- REALISTIC 3D DICE -->
+
+        <div class="single-dice-panel">
+
+            <button id="pauseButton"
+                    onclick="pauseGame()">
+
+                ❚❚
+
+            </button>
+
+            <div class="dice-scene"
+                 onclick="rollDice()">
+
+                <div class="dice-cube" id="dice">
+
+                    <div class="dice-face face-1">
+
+                        <span></span>
+
+                    </div>
+
+                    <div class="dice-face face-2">
+
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="dice-face face-3">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="dice-face face-4">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="dice-face face-5">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="dice-face face-6">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ===================================== -->
+<!-- PREMIUM PAUSE MENU -->
+<!-- ===================================== -->
+
+<div id="pauseOverlay"
+     class="pause-overlay hidden">
+
+    <div class="pause-box">
+
+        <div class="pause-icon">❚❚</div>
+
+        <h2>GAME PAUSED</h2>
+
+        <p>Take a little break</p>
+
+        <button class="resume-btn"
+                onclick="resumeGame()">
+
+            ▶ Resume Game
+
+        </button>
+
+        <button class="restart-btn"
+                onclick="restartGame()">
+
+            ↻ Restart Game
+
+        </button>
+
+        <button class="sound-menu-btn"
+                id="menuSoundButton"
+                onclick="toggleMenuSound()">
+
+            🔊 Sound ON
+
+        </button>
+
+        <button class="home-btn"
+                onclick="exitToMenu()">
+
+            🏠 Main Menu
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- PREMIUM WINNING SCREEN -->
+<!-- ===================================== -->
+
+<div id="winnerOverlay"
+     class="winner-overlay hidden">
+
+    <div id="confettiContainer"></div>
+
+    <div class="winner-box">
+
+        <div class="winner-crown">👑</div>
+
+        <div class="winner-trophy">🏆</div>
+
+        <h2>VICTORY!</h2>
+
+        <p class="congratulations">
+
+            Congratulations!
+
+        </p>
+
+        <h1 id="winnerName">
+
+            RED PLAYER
+
+        </h1>
+
+        <p class="winner-description">
+
+            You have won the game!
+
+        </p>
+
+        <button class="play-again-btn"
+                onclick="playAgain()">
+
+            ↻ PLAY AGAIN
+
+        </button>
+
+        <button class="winner-home-btn"
+                onclick="winnerHome()">
+
+            🏠 MAIN MENU
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- SPLASH SCREEN LOADING SYSTEM -->
+<!-- ===================================== -->
+
+<script>
+
+    const splashStartTime = performance.now();
+
+    const menuImage = new Image();
+
+    menuImage.src = "menu.png";
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        async function () {
+
+            const splash =
+                document.getElementById("splashScreen");
+
+            const application =
+                document.querySelector(".app");
+
+            // Wait for menu image and minimum splash time
+
+            const remainingTime = Math.max(
+                0,
+                3000 - (performance.now() - splashStartTime)
+            );
+
+            await Promise.all([
+
+                new Promise(resolve =>
+                    setTimeout(resolve, remainingTime)
+                ),
+
+                Promise.race([
+
+                    menuImage.decode().catch(() => {}),
+
+                    new Promise(resolve =>
+                        setTimeout(resolve, 5000)
+                    )
+
+                ])
+
+            ]);
+
+            // Smooth transition to main menu
+
+            splash.classList.add("splash-exit");
+
+            setTimeout(() => {
+
+                splash.remove();
+
+                application.inert = false;
+
+            }, 500);
+
+        }
+    );
+
+</script>
+
+<!-- GAME JAVASCRIPT -->
+
+<script src="script.js"></script>
+
+<!-- PREMIUM MAIN MENU -->
+
+<script src="menu.js"></script>
+
+</body>
+
+</html>
